@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dolphina Water | Custom Bottled Water</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5fbff;color:#15334a}
+header{background:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#087db5}
+nav a{margin-left:18px;text-decoration:none;color:#23445c}
+.hero{padding:75px 7%;background:linear-gradient(120deg,#dff5ff,#f5fbff);text-align:center}
+.hero h1{font-size:40px;color:#087db5;margin-bottom:15px}
+.hero p{font-size:17px;margin-bottom:25px}
+.btn{background:#087db5;color:white;padding:13px 25px;border:0;border-radius:7px;text-decoration:none;display:inline-block;cursor:pointer}
+section{padding:55px 7%;text-align:center}
+h2{color:#087db5;margin-bottom:25px}
+.products{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.product{background:white;padding:25px;border-radius:12px;width:220px;box-shadow:0 3px 15px #dceaf2}
+.bottle{font-size:65px;margin:15px}
+.product p{margin:12px}
+form{max-width:450px;margin:auto;text-align:left;background:white;padding:25px;border-radius:12px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #cbdde8;border-radius:6px}
+footer{background:#10344c;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">DOLPHINA WATER</div>
+<nav><a href="#home">Home</a><a href="#products">Bottles</a><a href="#order">Order</a></nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Your Brand, Your Water</h1>
+<p>Premium Custom Bottled Water for Restaurants, Hotels & Cafes.</p>
+<a href="#products" class="btn">Explore Bottles</a>
+</div>
+
+<section id="products">
+<h2>Choose Your Bottle</h2>
+<div class="products">
+<div class="product"><div class="bottle">🧴</div><h3>250 ML Bottle</h3><p>Custom Label Available</p><button class="btn" onclick="choose('250 ML')">Select</button></div>
+<div class="product"><div class="bottle">🧴</div><h3>500 ML Bottle</h3><p>Custom Label Available</p><button class="btn" onclick="choose('500 ML')">Select</button></div>
+<div class="product"><div class="bottle">🧴</div><h3>1 Litre Bottle</h3><p>Custom Label Available</p><button class="btn" onclick="choose('1 Litre')">Select</button></div>
+</div>
+</section>
+
+<section id="order">
+<h2>Place Your Order</h2>
+<form onsubmit="sendOrder(event)">
+<label>Business Name</label>
+<input id="business" required placeholder="Restaurant / Hotel Name">
+<label>Your Name</label>
+<input id="name" required placeholder="Your Name">
+<label>Phone Number</label>
+<input id="phone" required type="tel" placeholder="01XXXXXXXXX">
+<label>Bottle Size</label>
+<select id="size"><option>500 ML</option><option>250 ML</option><option>1 Litre</option></select>
+<label>Quantity</label>
+<input id="quantity" required type="number" min="1" placeholder="Number of bottles">
+<label>Delivery Address</label>
+<textarea id="address" required placeholder="Your address"></textarea>
+<button class="btn" type="submit">Submit Order</button>
+</form>
+</section>
+
+<footer>
+<h3>DOLPHINA WATER</h3>
+<p>Premium Custom Bottled Water</p>
+<p>© 2026 Dolphina Water</p>
+</footer>
+
+<script>
+function choose(size){
+document.getElementById('size').value=size;
+document.getElementById('order').scrollIntoView({behavior:'smooth'});
+}
+function sendOrder(event){
+event.preventDefault();
+alert('Thank you! Your order form is ready. Online order submission will be connected soon.');
+}
+</script>
+</body>
+</html>
